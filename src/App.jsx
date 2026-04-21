@@ -55,30 +55,6 @@ export default function App() {
     }
     setAuthLoading(false);
   };
-
-  const acceptRecommendation = async (rec) => {
-    if (!user) return;
-    try {
-      await addDoc(collection(db, 'habit-logs'), {
-        uid: user.uid,
-        email: user.email,
-        choiceTitle: rec.title,
-        type: rec.type,
-        state: {
-          energy: energy,
-          budget: budget,
-          location: contextData.location,
-          weather: contextData.weather
-        },
-        timestamp: serverTimestamp()
-      });
-      alert(`Choice Logged to Firebase Database!\n\nYou chose: ${rec.title}`);
-    } catch (error) {
-      console.error("Error writing document: ", error);
-      alert("Error saving to database!");
-    }
-  };
-
   // Live Context Sensors (Actual Live Data!)
   const [contextData, setContextData] = useState({
     time: 'Loading...',
