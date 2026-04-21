@@ -221,6 +221,30 @@ Return ONLY a valid JSON object with a single root key called "options" containi
     setIsLoading(false);
   };
 
+  const acceptRecommendation = async (rec) => {
+    try {
+      if (!user) return;
+      await addDoc(collection(db, "users", user.uid, "foodLogs"), {
+        title: rec.title,
+        price: rec.price,
+        type: rec.type,
+        healthScore: rec.healthScore,
+        aiNudge: rec.reason,
+        loggedAt: serverTimestamp(),
+        contextSnapshot: {
+          weather: contextData.weather,
+          time: contextData.time,
+          energyLevel: energy,
+          budgetCap: budget
+        }
+      });
+      alert(`Success! "${rec.title}" has been logged to your database!`);
+    } catch (error) {
+      console.error("Database connection error:", error);
+      alert("Could not log food. Make sure permissions are correct.");
+    }
+  };
+
   // If not logged in, show login screen
   if (authLoading) return <div className="text-center mt-4">Loading Auth...</div>;
   if (!user) {
