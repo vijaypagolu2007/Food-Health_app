@@ -143,7 +143,7 @@ export default function App() {
     setIsLoading(true);
     setRecommendations(null);
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY?.trim();
     if (!apiKey) {
       alert("Uh oh! The Gemini API Key is missing. Please provide it in the chat so I can add it to your .env.local file!");
       setIsLoading(false);

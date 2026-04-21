@@ -39,7 +39,7 @@ npm install
 ### 2. Configure Environment Variables
 You need a valid OpenRouter API key to power the AI functionality. Create a `.env.local` file in the root directory:
 ```env
-VITE_GEMINI_API_KEY=your_openrouter_api_key_here
+VITE_GEMINI_API_KEY=your_api_key_here
 ```
 
 ### 3. Firebase Configuration
