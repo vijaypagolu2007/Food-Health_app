@@ -184,16 +184,19 @@ Return ONLY a valid JSON object with a single root key called "options" containi
 }
 `;
 
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      console.log("Token check:", apiKey ? "Loaded successfully" : "Missing");
+
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: 'google/gemini-2.5-flash',
-          messages: [{ role: 'user', content: prompt }],
-          response_format: { type: "json_object" }
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            response_mime_type: "application/json"
+          }
         })
       });
 
@@ -203,12 +206,12 @@ Return ONLY a valid JSON object with a single root key called "options" containi
          throw new Error(data.error.message);
       }
 
-      if (data.choices && data.choices[0].message.content) {
-        const rawJson = data.choices[0].message.content;
+      if (data.candidates && data.candidates[0].content.parts[0].text) {
+        const rawJson = data.candidates[0].content.parts[0].text;
         const parsed = JSON.parse(rawJson);
         setRecommendations(parsed.options || parsed);
       } else {
-        throw new Error("Invalid response architecture from API");
+        throw new Error("Invalid response architecture from Gemini");
       }
     } catch (error) {
       console.error(error);
