@@ -160,7 +160,6 @@ Return ONLY a valid JSON object with a single root key called "options" containi
 }
 `;
 
-      console.log("Token check:", apiKey ? "Loaded successfully" : "Missing");
 
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
@@ -232,11 +231,14 @@ Return ONLY a valid JSON object with a single root key called "options" containi
             <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>{isSignUp ? 'Create your account' : 'Welcome back'}</p>
           </div>
           
-          <form onSubmit={handleAuth} className="grid gap-4">
+          <form onSubmit={handleAuth} className="grid gap-4" aria-label="Authentication form">
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Email</label>
+              <label htmlFor="email-input" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Email</label>
               <input 
+                id="email-input"
                 type="email" 
+                aria-label="Email address"
+                aria-required="true"
                 value={email} 
                 onChange={(e) => setEmail(e.target.value)} 
                 placeholder="you@example.com" 
@@ -244,9 +246,12 @@ Return ONLY a valid JSON object with a single root key called "options" containi
               />
             </div>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Password</label>
+              <label htmlFor="password-input" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Password</label>
               <input 
+                id="password-input"
                 type="password" 
+                aria-label="Password"
+                aria-required="true"
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)} 
                 placeholder="••••••" 
@@ -255,7 +260,7 @@ Return ONLY a valid JSON object with a single root key called "options" containi
               />
             </div>
             
-            {authError && <div style={{ color: 'var(--accent-danger)', fontSize: '0.9rem', textAlign: 'center' }}>{authError}</div>}
+            {authError && <div role="alert" aria-live="assertive" style={{ color: 'var(--accent-danger)', fontSize: '0.9rem', textAlign: 'center' }}>{authError}</div>}
             
             <button type="submit" className="btn-primary" disabled={authLoading}>
               {authLoading ? 'Loading...' : (isSignUp ? 'Sign Up' : 'Sign In')}
@@ -306,7 +311,7 @@ Return ONLY a valid JSON object with a single root key called "options" containi
           <h1 style={{ fontSize: '2rem', marginBottom: '0' }}>ContextCrave</h1>
           <p style={{ color: 'var(--text-muted)' }}>The AI co-pilot for {user.email}</p>
         </div>
-        <button onClick={() => signOut(auth)} className="btn-secondary flex gap-2" style={{ padding: '0.5rem 1rem' }}>
+        <button onClick={() => signOut(auth)} aria-label="Sign out of ContextCrave" className="btn-secondary flex gap-2" style={{ padding: '0.5rem 1rem' }}>
           <LogOut size={16} /> Logout
         </button>
       </div>
